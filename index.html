@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Productivity Predictor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Regression project</p>
+          <h1>Study Productivity Predictor</h1>
+          <p class="subtitle">Predict a productivity score from sleep, screen time, and completed tasks.</p>
+        </div>
+        <div class="score-card" aria-live="polite">
+          <span>Predicted Score</span>
+          <strong id="predictionValue">0</strong>
+          <small id="scoreBand">Ready</small>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Study productivity regression app">
+        <div class="controls-panel">
+          <h2>Inputs</h2>
+          <label>
+            <span>Sleep Hours</span>
+            <input id="sleepHours" type="range" min="3" max="10" value="7" step="0.5" />
+            <input id="sleepNumber" class="number-input" type="number" min="3" max="10" value="7" step="0.5" />
+          </label>
+          <label>
+            <span>Screen Time</span>
+            <input id="screenTime" type="range" min="0" max="10" value="3" step="0.5" />
+            <input id="screenNumber" class="number-input" type="number" min="0" max="10" value="3" step="0.5" />
+          </label>
+          <label>
+            <span>Tasks Completed</span>
+            <input id="tasksCompleted" type="range" min="0" max="12" value="8" step="1" />
+            <input id="tasksNumber" class="number-input" type="number" min="0" max="12" value="8" step="1" />
+          </label>
+        </div>
+
+        <div class="model-panel">
+          <div class="panel-header">
+            <h2>Model Results</h2>
+            <span id="maeValue">MAE: 0</span>
+          </div>
+          <div class="metrics-grid">
+            <div>
+              <span>Model</span>
+              <strong>Linear Regression</strong>
+            </div>
+            <div>
+              <span>Target</span>
+              <strong>0-100</strong>
+            </div>
+            <div>
+              <span>Train Rows</span>
+              <strong id="trainRows">0</strong>
+            </div>
+            <div>
+              <span>Test Rows</span>
+              <strong id="testRows">0</strong>
+            </div>
+          </div>
+          <pre><code id="equationOutput"></code></pre>
+        </div>
+      </section>
+
+      <section class="analysis-grid">
+        <div class="table-panel">
+          <h2>Dataset</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sleep</th>
+                  <th>Screen</th>
+                  <th>Tasks</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="datasetBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-panel">
+          <h2>Test Predictions</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Actual</th>
+                  <th>Predicted</th>
+                  <th>Error</th>
+                </tr>
+              </thead>
+              <tbody id="testBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="importance-panel">
+          <h2>Feature Impact</h2>
+          <div id="importanceList" class="importance-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
